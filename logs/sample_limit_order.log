@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# SAMPLE LOG — illustrative output for a LIMIT order.
+# Generated to show expected log format/content. Regenerate your own by
+# running: python cli.py --symbol ETHUSDT --side SELL --type LIMIT --quantity 0.1 --price 3500
+# with your real Binance Futures Testnet API credentials in .env
+# ---------------------------------------------------------------------------
+2026-07-24 10:15:41 | INFO     | trading_bot | ORDER REQUEST | symbol=ETHUSDT side=SELL type=LIMIT qty=0.1 price=3500.0 stop=None tif=GTC
+2026-07-24 10:15:41 | INFO     | trading_bot | REQUEST GET /fapi/v1/exchangeInfo | params={}
+2026-07-24 10:15:41 | INFO     | trading_bot | RESPONSE /fapi/v1/exchangeInfo | status=200 | body={'symbols': [{'symbol': 'ETHUSDT', 'status': 'TRADING', 'filters': [...]}]}
+2026-07-24 10:15:42 | INFO     | trading_bot | REQUEST POST /fapi/v1/order | params={'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.1, 'price': 3500.0, 'timeInForce': 'GTC', 'timestamp': 1784880942117, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-24 10:15:42 | INFO     | trading_bot | RESPONSE /fapi/v1/order | status=200 | body={'orderId': 5028471884, 'symbol': 'ETHUSDT', 'status': 'NEW', 'side': 'SELL', 'type': 'LIMIT', 'origQty': '0.100', 'executedQty': '0.000', 'price': '3500.00', 'timeInForce': 'GTC'}
+2026-07-24 10:15:42 | INFO     | trading_bot | ORDER SUCCEEDED | response={'orderId': 5028471884, 'symbol': 'ETHUSDT', 'status': 'NEW', 'side': 'SELL', 'type': 'LIMIT', 'origQty': '0.100', 'executedQty': '0.000', 'price': '3500.00', 'timeInForce': 'GTC'}

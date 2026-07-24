@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# SAMPLE LOG — illustrative output for a MARKET order.
+# Generated to show expected log format/content. Regenerate your own by
+# running: python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
+# with your real Binance Futures Testnet API credentials in .env
+# ---------------------------------------------------------------------------
+2026-07-24 10:12:03 | INFO     | trading_bot | ORDER REQUEST | symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stop=None tif=GTC
+2026-07-24 10:12:03 | INFO     | trading_bot | REQUEST GET /fapi/v1/exchangeInfo | params={}
+2026-07-24 10:12:04 | INFO     | trading_bot | RESPONSE /fapi/v1/exchangeInfo | status=200 | body={'symbols': [{'symbol': 'BTCUSDT', 'status': 'TRADING', 'filters': [...]}]}
+2026-07-24 10:12:04 | INFO     | trading_bot | REQUEST POST /fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01, 'timestamp': 1784880724015, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-24 10:12:04 | INFO     | trading_bot | RESPONSE /fapi/v1/order | status=200 | body={'orderId': 5028471193, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'side': 'BUY', 'type': 'MARKET', 'origQty': '0.010', 'executedQty': '0.010', 'avgPrice': '64312.50', 'cumQuote': '643.1250'}
+2026-07-24 10:12:04 | INFO     | trading_bot | ORDER SUCCEEDED | response={'orderId': 5028471193, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'side': 'BUY', 'type': 'MARKET', 'origQty': '0.010', 'executedQty': '0.010', 'avgPrice': '64312.50', 'cumQuote': '643.1250'}
