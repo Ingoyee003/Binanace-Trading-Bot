@@ -165,7 +165,48 @@ file to submit alongside these samples if a grader wants to see a live run.
   it's rejected by the pure validators in `validators.py` first, with a
   human-readable reason.
 
+## Troubleshooting
 
+### `streamlit` is not recognized as an internal or external command
+
+This means either your virtual environment isn't activated, or the
+requirements didn't fully install. Work through these steps in order:
+
+**1. Make sure your venv is activated** — your terminal prompt should show
+`(.venv)` at the start. If it doesn't:
+
+- Command Prompt: `.venv\Scripts\activate`
+- PowerShell: `.venv\Scripts\Activate.ps1`
+
+**2. Reinstall requirements (with venv active):**
+```bash
+pip install -r requirements.txt
+```
+
+**3. Try running it again:**
+```bash
+streamlit run app.py
+```
+
+**4. If it still says "not recognized" even with `(.venv)` showing**, run it
+this way instead — this always works regardless of PATH issues:
+```bash
+python -m streamlit run app.py
+```
+
+**5. If `pip install` itself is failing silently**, check whether streamlit
+actually installed:
+```bash
+pip show streamlit
+```
+If that says "not found," install it directly:
+```bash
+pip install streamlit
+```
+then run:
+```bash
+python -m streamlit run app.py
+```
 
 
 
